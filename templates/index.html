@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Homepage
+{% endblock %}
+
+{% block main %}
+    <table id="myTable">
+        <tr>
+            <th>Symbol</th>
+            <th>Name</th>
+            <th>Shares</th>
+            <th>Current Price of Individual Stock</th>
+            <th>Total Value</th>
+        </tr>
+        {% for stock in portfolio %}
+        <tr>
+            <td>{{ stock.symbol }}</td>
+            <td>{{ stock.name }}</td>
+            <td>{{ stock.shares }}</td>
+            <td>{{ stock.price }}</td>
+            <td>{{ stock.total }}</td>
+        </tr>
+        {% endfor %}
+        </table>
+
+        <p id="cash">Cash: {{ cash }}</p>
+        <p id="stock_value">Total stock value: {{ total_stock_value }}</p>
+        <p id="grand_total"><strong>Grand total: {{ grand_total }}</strong></p>
+{% endblock %}
+
+
+

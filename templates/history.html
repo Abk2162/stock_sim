@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    History
+{% endblock %}
+
+{% block main %}
+    <table id="myTable">
+        <tr>
+            <th>Symbol</th>
+            <th>Shares</th>
+            <th>Amount</th>
+            <th>Type</th>
+            <th>Timestamp</th>
+        </tr>
+        {% for data in adata %}
+        <tr>
+            <td>{{ data["symbol"] }}</td>
+            <td>{{ data["shares"] }}</td>
+            <td>${{ "%.2f"|format(data["price"]) }}</td>
+            <td>{{ data["type"] }}</td>
+            <td>{{ data["timestamp"] }}</td>
+        </tr>
+        {% endfor %}
+        </table>
+{% endblock %}
+
+
